@@ -17,7 +17,8 @@ storr_consolidate(uri, what = "all", vacuum = FALSE, async = FALSE,
 
 - what:
 
-  Which array should be consolidated? Defaults to `"all"` arrays.
+  Which array should be consolidated? Valid options: `"all"`, `"keys"`,
+  or `"data"`. Defaults to `"all"` arrays.
 
 - vacuum:
 

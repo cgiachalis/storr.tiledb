@@ -1,11 +1,11 @@
 # API Usage
 
-## Storr set up
+## Initialise a TileDB Storr
 
 Create a ‘storr’ using one of the two construction paths:
 
-- use the specialised constructor
-  [`storr_tiledb()`](https://cgiachalis.github.io/storr.tiledb/reference/storr_tiledb.md):
+**With specialised constructor
+[`storr_tiledb()`](https://cgiachalis.github.io/storr.tiledb/reference/storr_tiledb.md)**:
 
 ``` r
 
@@ -13,7 +13,7 @@ uri <- tempfile()
 sto <- storr_tiledb(uri, init = TRUE)
 ```
 
-- or explicitly with the standard ‘storr’ interface:
+**With the standard ‘storr’ interface**:
 
 ``` r
 
@@ -22,8 +22,8 @@ dr <- driver_tiledb(uri2, init = TRUE)
 sto2 <- storr::storr(dr)
 ```
 
-Or, use the convenient wrapper when the driver is configured with one of
-`qs2` formats:
+When the driver is configured with one of `qs2` formats, use the
+convenient wrapper:
 
 ``` r
 
@@ -34,13 +34,13 @@ The first approach generates a `TileDBStorr` object that represents the
 storr interface optimised for TileDB storage and provides additional
 functionality. The latter is the standard `storr` object.
 
-For the rest of the vignette, the
+For this vignette, we’re going to use the
 [`storr_tiledb()`](https://cgiachalis.github.io/storr.tiledb/reference/storr_tiledb.md)
-constructor will be used.
+constructor.
 
 ## API Examples
 
-### 1. get, set, del
+### 1. Methods `get`, `set` and `del`
 
 ``` r
 
@@ -62,12 +62,9 @@ sto$mget(c("b", "b"), namespace = c("objects", "ns1"))
 # 
 # 
 # [[2]]
-#               mpg cyl disp  hp drat    wt  qsec vs am gear
-# Mazda RX4      21   6  160 110  3.9 2.620 16.46  0  1    4
-# Mazda RX4 Wag  21   6  160 110  3.9 2.875 17.02  0  1    4
-#               carb
-# Mazda RX4        4
-# Mazda RX4 Wag    4
+#               mpg cyl disp  hp drat    wt  qsec vs am gear carb
+# Mazda RX4      21   6  160 110  3.9 2.620 16.46  0  1    4    4
+# Mazda RX4 Wag  21   6  160 110  3.9 2.875 17.02  0  1    4    4
 
 # list keys
 sto$list("objects")
@@ -81,8 +78,7 @@ sto$list_namespaces()
 
 # list hashes
 sto$list_hashes()
-# [1] "c184c6034d956360b5bb682fcd4b6cb8"
-# [2] "fd441562b6f1ec33e42a4369820cb0ae"
+# [1] "c184c6034d956360b5bb682fcd4b6cb8" "fd441562b6f1ec33e42a4369820cb0ae"
 
 # del
 sto$del("a")
@@ -94,8 +90,7 @@ sto$exists("a")
 sto$list_namespaces()
 # [1] "ns1"
 sto$list_hashes()
-# [1] "c184c6034d956360b5bb682fcd4b6cb8"
-# [2] "fd441562b6f1ec33e42a4369820cb0ae"
+# [1] "c184c6034d956360b5bb682fcd4b6cb8" "fd441562b6f1ec33e42a4369820cb0ae"
 
 # Delete unused hash
 sto$gc()
@@ -109,7 +104,7 @@ sto$list("ns1")
 # character(0)
 ```
 
-### 2. get_keymeta, update_keymeta
+### 2. Methods `get_keymeta`, `update_keymeta`
 
 With a key-namespace pair, you can attached notes and expiration
 metadata. Worth noting that setting key-metadata will update/replace
@@ -135,14 +130,14 @@ methods:
 # Retrieve key metadata
 sto$get_keymeta("aa", use_cache = FALSE)
 # $expires_at
-# [1] "2026-09-05 12:38:22 EEST"
+# [1] "2026-12-15 17:48:43 EET"
 # 
 # $notes
 # [1] "{\"name\":\"John\",\"id\":12345}"
 sto$mget_keymeta(c("aa", "bb"), use_cache = TRUE)
 # [[1]]
 # [[1]]$expires_at
-# [1] "2026-09-05 12:38:22 EEST"
+# [1] "2026-12-15 17:48:43 EET"
 # 
 # [[1]]$notes
 # [1] "{\"name\":\"John\",\"id\":12345}"
@@ -150,7 +145,7 @@ sto$mget_keymeta(c("aa", "bb"), use_cache = TRUE)
 # 
 # [[2]]
 # [[2]]$expires_at
-# [1] "2026-09-05 12:33:23 EEST"
+# [1] "2026-12-15 17:43:44 EET"
 # 
 # [[2]]$notes
 # [1] NA
@@ -159,7 +154,7 @@ sto$mget_keymeta(c("aa", "bb"), use_cache = TRUE)
 sto$update_keymeta("bb", notes = "Updated Note")
 sto$get_keymeta("bb")
 # $expires_at
-# [1] "2026-09-05 12:33:23 EEST"
+# [1] "2026-12-15 17:43:44 EET"
 # 
 # $notes
 # [1] "Updated Note"
@@ -198,7 +193,7 @@ sto$mget_keymeta_expires_at(c("aa", "bb"))
 # [1] NA
 # 
 # [[2]]
-# [1] "2026-09-05 12:33:23 EEST"
+# [1] "2026-12-15 17:43:44 EET"
 ```
 
 **Expiration management**
@@ -209,7 +204,7 @@ sto$mget_keymeta_expires_at(c("aa", "bb"))
 sto$keys_with_expiration()
 #    namespace    key          expires_at
 #       <char> <char>              <POSc>
-# 1:   objects     bb 2026-09-05 12:33:23
+# 1:   objects     bb 2026-12-15 17:43:44
 
 Sys.sleep(1)
 
@@ -217,7 +212,7 @@ Sys.sleep(1)
 sto$expired_keys()
 #    namespace    key          expires_at
 #       <char> <char>              <POSc>
-# 1:   objects     bb 2026-09-05 12:33:23
+# 1:   objects     bb 2026-12-15 17:43:44
 
 # Remove expired keys
 sto$clear_expired_keys()
@@ -233,6 +228,9 @@ sto$gc(clear_expired = TRUE)
 
 **Clear metadata**
 
+Clearing key metadata (notes or expiry datetimes) will **not** remove
+keys; it sets key metadata to `NA`.
+
 ``` r
 
 sto$clear_keymeta("aa")
@@ -242,12 +240,16 @@ sto$get_keymeta("aa")
 # 
 # $notes
 # [1] NA
+
+# get "aa" key
+sto$get("aa")
+# [1] 1
 ```
 
-### 3. update
+### 3. Methods `update` and `mupdate`
 
-Use [`update()`](https://rdrr.io/r/stats/update.html) and `mupdate()` to
-replace key-values and retain their key-metadata.
+Use [`update()`](https://rdrr.io/r/stats/update.html) and `mupdate()`
+methods to replace key-values and retain their key-metadata.
 
 ``` r
 
@@ -342,7 +344,7 @@ Now, let’s clean up the old fragments.
 
 ``` r
 
-# Cleaup old fragments
+# Clean-up old fragments
 fosto$vacuum()
 # [1] TRUE
 

@@ -16,7 +16,8 @@ storr_vacuum(uri, what = "all", async = FALSE, context = NULL)
 
 - what:
 
-  Which array to vacuum? Defaults to `"all"` arrays.
+  Which array should be vacuumed? Valid options: `"all"`, `"keys"`, or
+  `"data"`. Defaults to `"all"` arrays.
 
 - async:
 

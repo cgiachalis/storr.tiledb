@@ -26,8 +26,6 @@ sto$set("b", 3, namespace = "ns2")
 t2 <- Sys.time()
 
 # Verify current (latest) state
-sto$list()
-# [1] "a"
 sto$list_hashes()
 # [1] "02c87a685a6264c39c65c94a51de14b8"
 # [2] "38e42db36c4414f7bbc19d750f71a721"
