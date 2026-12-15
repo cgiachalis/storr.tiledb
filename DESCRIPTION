@@ -1,7 +1,7 @@
 Package: storr.tiledb
 Title: TileDB Storage Driver for Storr Interface
-Version: 0.1.18
-Date: 2026-10-28
+Version: 0.1.19
+Date: 2026-12-15
 Authors@R: 
     person("Constantinos", "Giachalis", , "26255858+cgiachalis@users.noreply.github.com", role = c("aut", "cre"))
 Maintainer: Constantinos Giachalis
@@ -41,7 +41,7 @@ VignetteBuilder:
     litedown
 Remotes: 
     cgiachalis/R6.tiledb
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/testthat/start-first: storr_tiledb-async, StorrFragments,auto*

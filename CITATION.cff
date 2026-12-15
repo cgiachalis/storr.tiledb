@@ -8,7 +8,7 @@ message: 'To cite package "storr.tiledb" in publications use:'
 type: software
 license: MIT
 title: 'storr.tiledb: TileDB Storage Driver for Storr Interface'
-version: 0.1.18
+version: 0.1.19
 abstract: Provides a TileDB driver for 'storr' interface. 'storr' is a content addressable
   key value store with an optional caching layer; this package contributes a new driver
   using TileDB Embedded storage engine as a backend. In addition, 'storr.tiledb' introduces
@@ -23,7 +23,7 @@ authors:
   email: 26255858+cgiachalis@users.noreply.github.com
 repository-code: https://github.com/cgiachalis/storr.tiledb
 url: https://cgiachalis.github.io/storr.tiledb/
-date-released: '2026-10-28'
+date-released: '2026-12-15'
 contact:
 - family-names: Giachalis
   given-names: Constantinos
@@ -49,8 +49,7 @@ references:
   doi: 10.32614/R.manuals
   version: '>= 4.4.0'
 - type: software
-  title: arrow
-  abstract: 'arrow: Integration to ''Apache'' ''Arrow'''
+  title: 'arrow: Integration to ''Apache'' ''Arrow'''
   notes: Imports
   url: https://github.com/apache/arrow/
   repository: https://CRAN.R-project.org/package=arrow
@@ -91,8 +90,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.arrow
 - type: software
-  title: cli
-  abstract: 'cli: Helpers for Developing Command Line Interfaces'
+  title: 'cli: Helpers for Developing Command Line Interfaces'
   notes: Imports
   url: https://cli.r-lib.org
   repository: https://CRAN.R-project.org/package=cli
@@ -103,8 +101,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.cli
 - type: software
-  title: data.table
-  abstract: 'data.table: Extension of `data.frame`'
+  title: 'data.table: Extension of `data.frame`'
   notes: Imports
   url: https://r-datatable.com
   repository: https://CRAN.R-project.org/package=data.table
@@ -140,8 +137,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.data.table
 - type: software
-  title: digest
-  abstract: 'digest: Create Compact Hash Digests of R Objects'
+  title: 'digest: Create Compact Hash Digests of R Objects'
   notes: Imports
   url: https://eddelbuettel.github.io/digest/
   repository: https://CRAN.R-project.org/package=digest
@@ -150,11 +146,10 @@ references:
     given-names: Dirk
     email: edd@debian.org
     orcid: https://orcid.org/0000-0001-6419-907X
-  year: '2026'
+  year: '2025'
   doi: 10.32614/CRAN.package.digest
 - type: software
-  title: mirai
-  abstract: 'mirai: Minimalist Async Evaluation Framework for R'
+  title: 'mirai: Minimalist Async Evaluation Framework for R'
   notes: Imports
   url: https://mirai.r-lib.org
   repository: https://CRAN.R-project.org/package=mirai
@@ -167,8 +162,7 @@ references:
   doi: 10.32614/CRAN.package.mirai
   version: '>= 2.7.0'
 - type: software
-  title: R6
-  abstract: 'R6: Encapsulated Classes with Reference Semantics'
+  title: 'R6: Encapsulated Classes with Reference Semantics'
   notes: Imports
   url: https://r6.r-lib.org
   repository: https://CRAN.R-project.org/package=R6
@@ -176,12 +170,11 @@ references:
   - family-names: Chang
     given-names: Winston
     email: winston@posit.co
-  year: '2026'
+  year: '2025'
   doi: 10.32614/CRAN.package.R6
   version: '>= 2.4.0'
 - type: software
-  title: R6.tiledb
-  abstract: 'R6.tiledb: R6 Classes for TileDB Arrays and Groups'
+  title: 'R6.tiledb: R6 Classes for TileDB Arrays and Groups'
   notes: Imports
   url: https://cgiachalis.github.io/R6.tiledb/
   authors:
@@ -191,8 +184,7 @@ references:
   year: '2026'
   version: '>= 0.3.5'
 - type: software
-  title: storr
-  abstract: 'storr: Simple Key Value Stores'
+  title: 'storr: Simple Key Value Stores'
   notes: Imports
   url: https://richfitz.github.io/storr/
   repository: https://CRAN.R-project.org/package=storr
@@ -200,11 +192,10 @@ references:
   - family-names: FitzJohn
     given-names: Rich
     email: rich.fitzjohn@gmail.com
-  year: '2026'
+  year: '2025'
   doi: 10.32614/CRAN.package.storr
 - type: software
-  title: tiledb
-  abstract: 'tiledb: Modern Database Engine for Complex Data Based on Multi-Dimensional
+  title: 'tiledb: Modern Database Engine for Complex Data Based on Multi-Dimensional
     Arrays'
   notes: Imports
   url: https://tiledb-inc.github.io/TileDB-R/
@@ -215,8 +206,7 @@ references:
   doi: 10.32614/CRAN.package.tiledb
   version: '>= 0.33.0'
 - type: software
-  title: litedown
-  abstract: 'litedown: A Lightweight Version of R Markdown'
+  title: 'litedown: A Lightweight Version of R Markdown'
   notes: Suggests
   url: https://github.com/yihui/litedown
   repository: https://CRAN.R-project.org/package=litedown
@@ -228,8 +218,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.litedown
 - type: software
-  title: qs2
-  abstract: 'qs2: Efficient Serialization of R Objects'
+  title: 'qs2: Efficient Serialization of R Objects'
   notes: Suggests
   url: https://github.com/qsbase/qs2
   repository: https://CRAN.R-project.org/package=qs2
@@ -241,8 +230,7 @@ references:
   doi: 10.32614/CRAN.package.qs2
   version: '>= 0.3.1'
 - type: software
-  title: testthat
-  abstract: 'testthat: Unit Testing for R'
+  title: 'testthat: Unit Testing for R'
   notes: Suggests
   url: https://testthat.r-lib.org
   repository: https://CRAN.R-project.org/package=testthat
@@ -254,8 +242,7 @@ references:
   doi: 10.32614/CRAN.package.testthat
   version: '>= 3.0.0'
 - type: software
-  title: withr
-  abstract: 'withr: Run Code ''With'' Temporarily Modified Global State'
+  title: 'withr: Run Code ''With'' Temporarily Modified Global State'
   notes: Suggests
   url: https://withr.r-lib.org
   repository: https://CRAN.R-project.org/package=withr
