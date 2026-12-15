@@ -10,6 +10,7 @@ source("./vignettes/src/helpers.R")
 .precompile_vignette("storr-tiledb", render = TRUE)
 .precompile_vignette("api", render = TRUE)
 .precompile_vignette("data-model", render = TRUE)
+.precompile_vignette("time-travel", render = TRUE)
 .precompile_vignette("faq", render = TRUE)
 .precompile_vignette("custom_schemas", render = TRUE)
 

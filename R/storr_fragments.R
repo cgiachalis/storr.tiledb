@@ -58,7 +58,8 @@ storr_fragments <- function(uri, context = NULL) {
 #' argument to delete old fragments afterwards (vacuum).
 #'
 #' @inheritParams driver_tiledb
-#' @param what Which array should be consolidated? Defaults to `"all"` arrays.
+#' @param what Which array should be consolidated? Valid options: `"all"`,
+#' `"keys"`,  or `"data"`. Defaults to `"all"` arrays.
 #' @param vacuum Should the old fragments (consolidated) be deleted? Default is `FALSE`.
 #' @param async Should it consolidate asynchronously? Default is `FALSE`.
 #'
@@ -91,7 +92,8 @@ storr_consolidate <- function(uri, what = "all", vacuum = FALSE, async = FALSE, 
 #' and it can be run synchronously or asynchronously.
 #'
 #' @inheritParams driver_tiledb
-#' @param what Which array to vacuum? Defaults to `"all"` arrays.
+#' @param what Which array should be vacuumed? Valid options: `"all"`,
+#' `"keys"`,  or `"data"`. Defaults to `"all"` arrays.
 #' @param async Should it vacuum asynchronously? Default is `FALSE`.
 #'
 #' @return When `async = FALSE`, it returns `TRUE` for successful vacuuming.

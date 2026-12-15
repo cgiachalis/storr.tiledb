@@ -10,7 +10,8 @@ storr_consolidate(uri, what = "all", vacuum = FALSE, async = FALSE,
 \arguments{
 \item{uri}{The URI path of storr.}
 
-\item{what}{Which array should be consolidated? Defaults to \code{"all"} arrays.}
+\item{what}{Which array should be consolidated? Valid options: \code{"all"},
+\code{"keys"},  or \code{"data"}. Defaults to \code{"all"} arrays.}
 
 \item{vacuum}{Should the old fragments (consolidated) be deleted? Default is \code{FALSE}.}
 

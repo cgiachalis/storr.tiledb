@@ -15,18 +15,18 @@ knitr::opts_chunk$set(
 )
 ```
 
-## Storr set up
+## Initialise a TileDB Storr
 
 Create a 'storr' using one of the two construction paths:
 
-- use the specialised constructor `storr_tiledb()`:
+**With specialised constructor `storr_tiledb()`**:
 
 ```{r}
 uri <- tempfile()
 sto <- storr_tiledb(uri, init = TRUE)
 ```
 
-- or explicitly with the standard 'storr' interface:
+ **With the standard 'storr' interface**:
 
 ```{r}
 uri2 <- tempfile()
@@ -34,8 +34,7 @@ dr <- driver_tiledb(uri2, init = TRUE)
 sto2 <- storr::storr(dr)
 ```
 
-Or, use the convenient wrapper when the driver is configured with one of `qs2` 
-formats: 
+When the driver is configured with one of `qs2` formats, use the convenient wrapper:
 ```{r}
 sto2 <- storr_tdb0(uri2)
 ```
@@ -43,11 +42,11 @@ sto2 <- storr_tdb0(uri2)
 The first approach generates a `TileDBStorr` object that represents the storr interface optimised for TileDB storage and provides additional functionality. The latter 
 is the standard `storr` object.
 
-For the rest of the vignette, the `storr_tiledb()` constructor will be used.
+For this vignette, we're going to use the `storr_tiledb()` constructor.
 
 ## API Examples
 
-### 1. get, set, del
+### 1. Methods `get`, `set` and `del`
 ```{r}
 dat <- head(mtcars, 2)
 
@@ -89,7 +88,7 @@ sto$list("ns1")
 
 ```
 
-### 2. get_keymeta, update_keymeta
+### 2. Methods `get_keymeta`, `update_keymeta`
 
 With a key-namespace pair, you can attached notes and expiration metadata. Worth
 noting that setting key-metadata will update/replace only the chosen metadata and
@@ -165,13 +164,19 @@ sto$gc(clear_expired = TRUE)
 ```
 
 **Clear metadata**
+
+Clearing key metadata (notes or expiry datetimes) will **not** remove keys; it sets key metadata to `NA`.
+
 ```{r}
 sto$clear_keymeta("aa")
 sto$get_keymeta("aa")
-```
-### 3. update
 
-Use `update()` and `mupdate()` to replace  key-values and retain their key-metadata.
+# get "aa" key
+sto$get("aa")
+```
+### 3. Methods `update` and `mupdate`
+
+Use `update()` and `mupdate()` methods to replace  key-values and retain their key-metadata.
 
 ```{r}
 # Add new key
@@ -251,7 +256,7 @@ fosto$to_vacuum_num()
 Now, let's clean up the old fragments.
 
 ```{r }
-# Cleaup old fragments
+# Clean-up old fragments
 fosto$vacuum()
 
 # Total fragments to vacuum (0)

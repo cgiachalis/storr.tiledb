@@ -151,7 +151,7 @@ test_that("'StorrFragments' vacuum method", {
 
   fosto <- StorrFragments$new(uri)
 
-  # 'all' consolidation  ---
+  # 'all' vacuum  ---
   expect_true(fosto$consolidate(what = "all"))
   expect_true(fosto$vacuum(what = "all"))
   expect_equal(fosto$to_vacuum_num(), 0)

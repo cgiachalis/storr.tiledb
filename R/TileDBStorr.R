@@ -2899,7 +2899,16 @@ TileDBStorr <- R6::R6Class(
     #' @description Export objects from storr to another TileDB storr.
     #'
     #' @details
-    #' Note that this method skips missing keys without warning.
+    #' This method facilitates data transfer from one TileDB-backed storr to
+    #' another. It handles three scenarios based on the `hash_algorithm`
+    #' and `serial_format` configurations of the source and destination. The
+    #' most efficient scenario is when all configurations are identical.
+    #'
+    #'
+    #' To export all keys and for all namespaces, use an empty character vector
+    #' (default) and set the namespace argument to `NULL`.
+    #'
+    #' **NOTE**: the method skips missing keys without warning.
     #'
     #' @param key A character vector of source keys.
     #' @param namespace `r sto_namespaces_or_null`

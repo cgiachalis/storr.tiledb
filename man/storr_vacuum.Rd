@@ -9,7 +9,8 @@ storr_vacuum(uri, what = "all", async = FALSE, context = NULL)
 \arguments{
 \item{uri}{The URI path of storr.}
 
-\item{what}{Which array to vacuum? Defaults to \code{"all"} arrays.}
+\item{what}{Which array should be vacuumed? Valid options: \code{"all"},
+\code{"keys"},  or \code{"data"}. Defaults to \code{"all"} arrays.}
 
 \item{async}{Should it vacuum asynchronously? Default is \code{FALSE}.}
 
