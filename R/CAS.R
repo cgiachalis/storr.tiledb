@@ -263,7 +263,7 @@ CAS <- R6::R6Class(
        }
      )
 
-     R6.tiledb::vfs_dir_tree(uri, vfs = private$vfs())
+     R6.tiledb::vfs_dir_tree(uri, vfs = private$vfs(), ctx = self$ctx)
    },
 
    #' @description Dump the Storr structure to string.
