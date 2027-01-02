@@ -94,10 +94,10 @@ TileDBStorr <- R6::R6Class(
       private$DRIVER <- driver
 
       # Key-value: <'hash', R object>
-      self$envir <- utils::hashtab(size = 1000)
+      self$envir <- hashtab(size = 1000)
 
       # Key-value: <'key:namespace', list(expires_at, notes)>
-      self$envir_metadata <- utils::hashtab(size = 1000)
+      self$envir_metadata <- hashtab(size = 1000)
 
       self$default_namespace <- default_namespace
       self$traits <- storr_traits(driver$traits)
