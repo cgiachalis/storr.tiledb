@@ -1,7 +1,7 @@
 Package: storr.tiledb
 Title: TileDB Storage Driver for Storr Interface
-Version: 0.1.21
-Date: 2026-12-30
+Version: 0.1.22
+Date: 2027-01-02
 Authors@R: 
     person("Constantinos", "Giachalis", , "26255858+cgiachalis@users.noreply.github.com", role = c("aut", "cre"))
 Maintainer: Constantinos Giachalis

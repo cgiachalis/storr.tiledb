@@ -48,3 +48,12 @@ importFrom(tiledb,
   tiledb_config,
   tiledb_ctx
 )
+importFrom(utils,
+  clrhash,
+  gethash,
+  hashtab,
+  maphash,
+  numhash,
+  remhash,
+  sethash
+)
