@@ -1,5 +1,5 @@
 # Changelog
 
-## storr.tiledb 0.1.21
+## storr.tiledb 0.1.22
 
 - Initial GitHub release.
